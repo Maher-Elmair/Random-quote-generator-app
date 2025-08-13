@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Add a Favicon to your Site -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="images/favicon-32x32.png"
+    />
+    <!--Font Awesone Library -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
+    />
+    <!--Main Template Css File-->
+    <link rel="stylesheet" href="Css/style.css" />
+    <!-- Main javaScript quotes  File-->
+    <script src="Scripts/quote.js"></script>
+
+    <title>Random Quote Generator</title>
+  </head>
+
+  <body>
+    <div class="main">
+      <div class="container">
+        <div class="app">
+          <h6 id="author" class="number-quote"></h6>
+          <div class="content-quote">
+            <p id="quote" class="quote"></p>
+          </div>
+          <button
+            type="button"
+            class="button"
+            aria-hidden="true"
+            onclick="generateQuote()"
+          >
+            <img src="images/icon-dice.svg" alt="dice" />
+          </button>
+        </div>
+        <!-- start Attribution -->
+        <div class="attribution">
+          Challenge by
+          <a href="https://www.frontendmentor.io?ref=challenge" target="_blank"
+            >Frontend Mentor</a
+          >. Coded by <a href="#">Maher Elmair</a>.
+        </div>
+        <!-- end Attribution -->
+        <!-- start popup Choose language -->
+        <div class="choose">
+          <div class="popup">
+            <h6>Choose the language :</h6>
+            <p>
+              You must choose the language in order to display the content in
+              it.
+            </p>
+            <button class="btn" id="en">English</button>
+            <button class="btn" id="ar">عربي</button>
+          </div>
+        </div>
+        <!-- start popup Choose language -->
+      </div>
+    </div>
+    <!--Main Template Java Script File-->
+    <script src="Scripts/app.js"></script>
+  </body>
+</html>

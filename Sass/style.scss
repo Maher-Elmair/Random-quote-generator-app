@@ -1,0 +1,277 @@
+// import file to font app
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap");
+
+// import file to media cwery
+@import "_breakpoints.scss";
+
+// import create Custom-Scrollbars-&-Selection-color
+@import "_Custom-Scrollbars-&-Selection-color.scss";
+
+// import containerScreen
+@import "_containerScreen.scss";
+/*! start variables*/
+
+$colorNormal: #ffffff;
+$colorHeading: #48556a;
+$colorSubheading: #cee3e9;
+$bgButton: #52ffa8;
+$bgCart: #323a49;
+$bgBody: #1f2632;
+
+/*! end variables*/
+/*! start Global Rules*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  line-height: 1.15;
+}
+
+/*! end Global Rules*/
+/*! start code */
+
+/*! end code */
+body {
+  font-family: "Dancing Script", cursive;
+  font-family: "Aref Ruqaa", serif;
+  background: $bgBody;
+  padding-top: 120px;
+  position: relative;
+  height: 100vh;
+}
+
+/*! end Global Rules*/
+/*! start code */
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.app {
+  display: none;
+  align-items: center;
+  flex-direction: column;
+  width: 580px;
+  width: clamp(295px, 90%, 34rem);
+  height: fit-content;
+  border-radius: 8px;
+  padding: 60px;
+  margin: 120px auto;
+  background-color: $bgCart;
+  position: relative;
+  font-family: "Dancing Script", cursive;
+  h6 {
+    text-transform: uppercase;
+    font: {
+      size: 18px;
+      weight: 700;
+    }
+    color: $bgButton;
+    margin-bottom: 20px;
+  }
+  .content-quote {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 80%;
+
+    .quote {
+      color: $colorSubheading;
+      font: {
+        size: 24px;
+        weight: 400;
+      }
+      line-height: 1.6;
+      text-align: center;
+      direction: ltr;
+      // &::before {
+      //   font-family: "Font Awesome 6 Free";
+      //   font-weight: 600;
+      //   content: "\f10d";
+      //   font-size: 14px;
+      //   padding: 8px ;
+      //   position: relative;
+      //   top: -12px;
+      // }
+      // &::after {
+      //   font-family: "Font Awesome 6 Free";
+      //   font-weight: 600;
+      //   content: "\f10e";
+      //   font-size: 14px;
+      //   padding: 8px;
+      //   position: relative;
+      //   bottom:-8px;
+      // }
+    }
+    &::after {
+      content: url(../images/pattern-divider-desktop.svg);
+      overflow: hidden;
+      @include media("<=580px") {
+        content: url(../images/pattern-divider-mobile.svg);
+      }
+    }
+  }
+  .button {
+    border: none;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $bgButton;
+    height: 64px;
+    width: 64px;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -30px;
+    box-shadow: 0rem 0rem 1rem $colorHeading;
+    &:hover {
+      box-shadow: 0rem 0rem 1rem $bgButton;
+      cursor: pointer;
+    }
+    &:active {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 10px $bgButton;
+    }
+    img {
+      transition: 1.3s;
+      &:hover {
+        transition: 1.3s;
+        transform: rotateZ(360deg);
+      }
+    }
+  }
+}
+/*! start Attribution */
+.attribution {
+  position: absolute;
+  bottom: 4%;
+  color: $colorSubheading;
+  font: {
+    family: "Dancing Script", cursive;
+    weight: 700;
+  }
+  a {
+    font-size: smaller;
+    text-decoration: none;
+    color: $bgButton;
+    text-transform: capitalize;
+    font: {
+      size: 12px;
+      weight: 700;
+    }
+    white-space: nowrap;
+    &:hover::after {
+      font-family: "Font Awesome 6 Free";
+      font-weight: 600;
+      content: "\f0a9";
+      font-size: 12px;
+      padding: 0 8px;
+    }
+  }
+  @include media("<=380px") {
+    white-space: break-spaces;
+    line-height: 2;
+    left: 0;
+  }
+}
+/*! end Attribution */
+/*! start style popup language */
+.choose {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  // width: clamp(295px, 90%, 34rem);
+  width: 100%;
+  z-index: 1000;
+  background-color: rgba(82, 255, 168, 0.2);
+  .popup {
+    text-align: center;
+    line-height: 1.6;
+    padding: 30px 40px;
+    width: 50%;
+    border-radius: 15px;
+    animation-fill-mode: backwards;
+    background-color: $bgCart;
+    animation: moveInBottom 1s ease-out;
+    font-family: "Dancing Script", cursive;
+    h6 {
+      text-transform: uppercase;
+      font: {
+        size: 18px;
+        weight: 700;
+      }
+      color: $bgButton;
+    }
+    p {
+      color: $colorSubheading;
+      margin: 20px 0;
+
+      font: {
+        size: 24px;
+        weight: 400;
+      }
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      border: 2px solid $bgButton;
+      padding: 10px 20px;
+      border-radius: 20px;
+      margin: 10px 0px;
+      color: $bgButton;
+      background-color: transparent;
+      cursor: pointer;
+      font-family: "Dancing Script", cursive;
+      &:hover {
+        background-color: $bgButton;
+        color: $colorNormal;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+      &:active {
+        transform: translateY(-1px);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+      }
+      &:hover::after {
+        transform: scaleX(1.4) scaleY(1.6);
+        opacity: 0;
+      }
+    }
+    #ar {
+      font-family: "Aref Ruqaa", serif;
+    }
+    #ar {
+      margin: 10px 20px;
+      @include media("<=450px") {
+        margin: 20px 0;
+      }
+    }
+  }
+}
+/*! end style popup language */
+
+@keyframes moveInBottom {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+/*! end code */
